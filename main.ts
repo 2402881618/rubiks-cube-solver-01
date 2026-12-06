@@ -34,7 +34,7 @@ const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 /** Stage A: nodes spent per cube hunting for the shortest <=20 solution. */
-const NODES = 40_000_000;
+const NODES = 30_000_000;
 /** Stage A: the longest solution it accepts. */
 const FIRST_MAX = 20;
 /** Stage B: the fallback bound (the house baseline's own bound). */

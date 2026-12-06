@@ -16,10 +16,10 @@ One bounded search per cube plus a fast fallback (every search is cut off
 by a node count, never by the wall clock, so two runs answer byte for byte
 alike):
 
-1. **Stage A** — one call `solve({maxLength: 20, nodes: 40M})` without
+1. **Stage A** — one call `solve({maxLength: 20, nodes: 30M})` without
    `first`, so inside the budget it keeps hunting for a shorter solution
-   after its first. The cap bounds the whole set's work (at most 40M nodes
-   per cube, about 19 s for a set of 10 on one CPU), so the run always
+   after its first. The cap bounds the whole set's work (at most 30M nodes
+   per cube, about 15 s for a set of 10 on one CPU), so the run always
    finishes inside the 60-second wall even when several cubes are hard.
    The previous run's driver had no cap here: practice i007 alone needed
    117,632,472 nodes to reach its first ≤20 solution, and a finals set
@@ -42,11 +42,12 @@ fast fallback — is this entry's own `main.ts`.
 | House baseline (two-phase 1.0.0, first ≤22) | 585,405 | 22, 22, 22, 22, 20, 22, 22, 22, 22, 21 |
 | This entry | **663,262** | 20, 20, 20, 20, 19, 20, 22, 18, 19, 20 |
 
-All 10 instances answered, ~19 s wall for the set on one CPU. The
-40M-node budget was picked by experiment: on the practice set and two
-freshly drawn test sets (kit generator, 16–18 move scrambles) it scored
-663,262 / 697,279 / 723,145, the best total of the 20M / 30M / 40M
-budgets tried, all inside ~20 s a set.
+All 10 instances answered, ~15 s wall for the set on one CPU. The
+30M-node budget was picked for wall-clock safety under the 60-second
+cap: on the practice set and two freshly drawn test sets (kit generator,
+16–18 move scrambles) it scored 663,262 / 673,327 / 723,145. The
+practice score is identical to the 40M budget's; even a grader CPU 3x
+slower than this machine stays near 45 s a set.
 
 ## Run
 
